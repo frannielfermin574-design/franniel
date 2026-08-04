@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Service U.S. | NewGamers 1</title>
+<link rel="icon" href="file:///c:/Users/Franniel/Pictures/14d63e9d0d5aa4ac5802c7da7f12cedc.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+:root{
+--bg: #050b17;
+--surface: #0d172d;
+--surface-soft: rgba(11,18,34,0.88);
+--text: #eef1fb;
+--muted: #9aa6c4;
+--accent: #d4af37;
+--accent-soft: rgba(212,175,55,0.14);
+--border: rgba(255,255,255,0.08);
+}
+body{
+background: linear-gradient(180deg, #04080f 0%, #081228 55%, #0c1830 100%);
+font-family: 'Inter', sans-serif;
+color: var(--text);
+}
+header{
+position: sticky;
+top:0;
+width:100%;
+background: rgba(6, 10, 18, 0.94);
+backdrop-filter: blur(14px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 6%;
+border-bottom:1px solid rgba(255,255,255,0.08);
+z-index: 20;
+}
+.logo{
+	display:flex;
+	align-items:center;
+	gap:12px;
+	font-family:'Orbitron', sans-serif;
+	font-size:1.1rem;
+	font-weight:700;
+	color: var(--accent);
+	letter-spacing:1px;
+}
+.logo small{
+display:block;
+font-size:0.72rem;
+letter-spacing:0.2em;
+color: var(--muted);
+margin-top:4px;
+}
+
+.logo-img{
+	width:56px;
+	height:56px;
+	object-fit:contain;
+	border-radius:8px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+nav{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:flex-end;
+}
+nav a{
+color: var(--muted);
+text-decoration:none;
+margin-left:24px;
+font-size:0.95rem;
+transition:color 0.25s ease;
+}
+nav a:hover{
+color: var(--text);
+}
+.hero{
+min-height:92vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+background: linear-gradient(180deg, rgba(4,8,19,0.94), rgba(7,13,28,0.82)), url("https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1600&q=80") center/cover fixed;
+}
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background: radial-gradient(circle at top, rgba(212,175,55,0.08), transparent 48%);
+}
+.hero-content{
+position:relative;
+z-index:1;
+max-width:860px;
+padding:64px 48px;
+background: rgba(8,13,27,0.94);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:32px;
+backdrop-filter: blur(10px);
+box-shadow: 0 36px 100px rgba(0,0,0,0.35);
+}
+.hero h1{
+font-size: clamp(3rem, 4.8vw, 5.4rem);
+font-family:'Orbitron', sans-serif;
+letter-spacing:0.7px;
+line-height:1;
+color: var(--accent);
+}
+.hero p{
+margin-top:24px;
+font-size:1.05rem;
+line-height:1.85;
+color: var(--muted);
+}
+.hero-actions{
+margin-top:34px;
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:16px 34px;
+background: linear-gradient(135deg, #d4af37, #f3d37c);
+color:#0d1016;
+text-decoration:none;
+font-weight:700;
+letter-spacing:0.08em;
+border-radius:999px;
+transition:transform 0.25s ease, filter 0.25s ease;
+box-shadow: 0 24px 55px rgba(212,175,55,0.2);
+}
+.btn:hover{
+transform: translateY(-2px);
+filter: brightness(1.04);
+}
+.section{
+padding:88px 6%;
+}
+.section:nth-child(even){
+background: rgba(5,10,21,0.95);
+}
+.section-title{
+margin-bottom:28px;
+}
+.section-title h2{
+font-size:2rem;
+letter-spacing:0.04em;
+margin-bottom:10px;
+}
+.section-title p{
+max-width:720px;
+color: var(--muted);
+line-height:1.85;
+}
+.grid{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap:24px;
+}
+.card{
+background: rgba(11,18,35,0.96);
+padding:30px;
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card:hover{
+transform: translateY(-8px);
+box-shadow: 0 28px 70px rgba(0,0,0,0.22);
+border-color: rgba(212,175,55,0.24);
+}
+.card h3{
+margin-bottom:14px;
+font-size:1.25rem;
+color: var(--text);
+}
+.card p{
+color: var(--muted);
+line-height:1.85;
+}
+.card ul{
+margin-top:18px;
+list-style:none;
+color: var(--muted);
+line-height:1.95;
+}
+.card ul li{
+position:relative;
+padding-left:24px;
+margin-bottom:12px;
+}
+.card ul li::before{
+content:'•';
+position:absolute;
+left:0;
+top:0;
+color: var(--accent);
+}
+.values-list{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap:18px;
+}
+.value-item{
+background: rgba(13,20,39,0.96);
+padding:24px;
+border:1px solid rgba(255,255,255,0.08);
+border-radius:24px;
+text-align:center;
+transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.value-item:hover{
+transform: translateY(-6px);
+border-color: rgba(212,175,55,0.26);
+}
+.value-item h4{
+margin-bottom:12px;
+font-size:1.05rem;
+color: var(--accent);
+}
+.value-item p{
+color: var(--muted);
+font-size:0.95rem;
+line-height:1.8;
+}
+.message-panel{
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:28px;
+align-items:center;
+}
+.message-card{
+background: linear-gradient(180deg, rgba(10,15,33,0.95), rgba(7,11,23,0.96));
+padding:32px;
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+}
+.message-card h3{
+margin-bottom:18px;
+font-size:1.5rem;
+}
+.message-card p{
+color: var(--muted);
+line-height:1.85;
+}
+.message-signature{
+margin-top:28px;
+font-weight:600;
+color: var(--text);
+}
+.message-photo{
+min-height:420px;
+display:flex;
+align-items:center;
+justify-content:center;
+background: linear-gradient(180deg, rgba(6,10,20,0.55), rgba(9,14,29,0.95));
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+position:relative;
+overflow:hidden;
+}
+.message-photo::after{
+content:'FOTO DISPONIBLE PRONTO';
+position:absolute;
+top:50%;
+left:50%;
+transform: translate(-50%, -50%);
+font-size:1rem;
+letter-spacing:0.16em;
+color: rgba(248,185,55,0.95);
+text-transform:uppercase;
+font-weight:700;
+}
+.gallery-grid{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap:24px;
+}
+.agent-card{
+background: rgba(9,14,28,0.96);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:28px;
+overflow:hidden;
+transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.agent-card:hover{
+transform: translateY(-6px);
+box-shadow: 0 26px 52px rgba(0,0,0,0.24);
+}
+.agent-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+.agent-card-content{
+padding:24px;
+}
+.agent-card h4{
+margin-bottom:10px;
+font-size:1.25rem;
+}
+.agent-card span{
+display:block;
+color: var(--accent);
+font-size:0.92rem;
+margin-bottom:8px;
+}
+.agent-card p{
+color: var(--muted);
+line-height:1.8;
+}
+.chain-list{
+background: rgba(12,19,34,0.95);
+padding:28px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,0.08);
+}
+.chain-list h3{
+margin-bottom:22px;
+font-size:1.35rem;
+}
+.chain-list ul{
+list-style:none;
+color: var(--muted);
+line-height:2.3;
+}
+.chain-list li{
+position:relative;
+padding-left:28px;
+margin-bottom:18px;
+}
+.chain-list li::before{
+content:'';
+position:absolute;
+left:0;
+top:8px;
+width:12px;
+height:12px;
+background: var(--accent);
+border-radius:50%;
+}
+.news-grid{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap:24px;
+}
+.news-card{
+background: rgba(12,20,36,0.95);
+padding:28px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,0.08);
+transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.news-card:hover{
+transform: translateY(-6px);
+box-shadow: 0 24px 50px rgba(0,0,0,0.2);
+}
+.news-card h4{
+margin-bottom:10px;
+font-size:1.18rem;
+}
+.news-card span{
+display:inline-block;
+margin-bottom:16px;
+color: var(--accent);
+font-size:0.9rem;
+}
+.news-card p{
+color: var(--muted);
+line-height:1.8;
+}
+.stats-grid{
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap:20px;
+}
+.stat-card{
+background: rgba(13,21,38,0.96);
+padding:28px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.08);
+text-align:center;
+}
+.stat-card h3{
+font-size:2.8rem;
+color: var(--accent);
+margin-bottom:12px;
+}
+.stat-card p{
+color: var(--muted);
+line-height:1.7;
+}
+.contact-panel{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:26px;
+align-items:center;
+}
+.contact-panel div{
+background: rgba(12,20,36,0.96);
+padding:28px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,0.08);
+}
+.contact-panel h3{
+margin-bottom:18px;
+}
+.contact-panel p{
+color: var(--muted);
+line-height:1.8;
+}
+.contact-links{
+display:flex;
+flex-direction:column;
+gap:12px;
+margin-top:16px;
+}
+.contact-links a{
+color: var(--text);
+font-weight:600;
+text-decoration:none;
+}
+.footer{
+padding:24px 6%;
+text-align:center;
+color: var(--muted);
+border-top:1px solid rgba(255,255,255,0.08);
+}
+.fade-up{
+opacity:0;
+transform: translateY(24px);
+animation: fadeInUp 1s ease forwards;
+}
+.fade-delay-1{animation-delay:0.2s;}
+.fade-delay-2{animation-delay:0.4s;}
+.fade-delay-3{animation-delay:0.6s;}
+@keyframes fadeInUp{
+from{opacity:0;transform: translateY(24px);}
+to{opacity:1;transform: translateY(0);}
+}
+@media (max-width: 960px) {
+.hero-content{padding:52px 32px;}
+.message-panel{grid-template-columns:1fr;}
+.contact-panel{grid-template-columns:1fr;}
+}
+@media (max-width: 720px) {
+header{padding:16px 5%;}
+nav a{margin-left:16px;font-size:0.9rem;}
+.section{padding:70px 5%;}
+}
+@media (max-width: 560px) {
+.hero{min-height:72vh;}
+.hero h1{font-size:2.8rem;}
+.hero p{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">
+	<img src="file:///c:/Users/Franniel/Pictures/14d63e9d0d5aa4ac5802c7da7f12cedc.webp" alt="Secret Service U.S. logo" class="logo-img">
+	<div>
+		Secret Service U.S.<small>NewGamers 1</small>
+	</div>
+</div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#sobre-nosotros">Sobre Nosotros</a>
+<a href="#gobernador">Gobernador</a>
+<a href="#departamentos">Departamentos</a>
+<a href="#cadena-mando">Cadena</a>
+<a href="#recluta">Reclutamiento</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</header>
+<section class="hero" id="inicio">
+<div class="hero-content fade-up">
+<h1>Secret Service U.S. | NewGamers 1</h1>
+<p>Honor, Lealtad, Disciplina y Protección. Bienvenido a la agencia de élite que mantiene la seguridad, el orden y la autoridad dentro del servidor con precisión profesional.</p>
+<div class="hero-actions">
+<a class="btn" href="#recluta">Únete al Servicio</a>
+</div>
+</div>
+</section>
+<section class="section" id="sobre-nosotros">
+<div class="section-title fade-up fade-delay-1">
+<h2>Sobre Nosotros</h2>
+<p>Secret Service U.S. es la agencia encargada de proteger las estructuras críticas del servidor, brindando un servicio serio, organizado y confiable en cada misión.</p>
+</div>
+<div class="grid fade-up fade-delay-2">
+<div class="card"><h3>Historia de la Agencia</h3><p>Nacimos como una unidad especializada para garantizar la protección de los roles más importantes del servidor. Con cada operación, hemos fortalecido nuestra experiencia y consolidado una herencia de disciplina y resultados.</p></div>
+<div class="card"><h3>Objetivos</h3><p>Preservar la estabilidad, ejecutar operaciones de protección y establecer protocolos que garanticen el respeto al rol en cada interacción.</p></div>
+<div class="card"><h3>Compromiso con el Rol</h3><p>Defendemos el valor del roleplay serio mediante conductas respetuosas, procedimientos claros y la formación continua de nuestros agentes.</p></div>
+</div>
+</section>
+<section class="section" id="mision">
+<div class="section-title fade-up fade-delay-1">
+<h2>Misión</h2>
+<p>Proteger al Estado virtual, mantener el orden, realizar operaciones de inteligencia y garantizar la seguridad dentro del servidor de roleplay. Operamos con integridad, estrategia y coordinación para salvaguardar a la comunidad en cada escenario.</p>
+</div>
+</section>
+<section class="section" id="vision">
+<div class="section-title fade-up fade-delay-1">
+<h2>Visión</h2>
+<p>Convertirnos en la referencia de seguridad y profesionalismo en NewGamers 1. Nuestro crecimiento se basa en la formación de agentes de excelencia, la mejora continua y el compromiso con un servicio responsable y sólido.</p>
+</div>
+</section>
+<section class="section" id="valores">
+<div class="section-title fade-up fade-delay-1">
+<h2>Valores Institucionales</h2>
+<p>Nuestros valores definen cada acción, cada entrenamiento y cada misión. Son la base de la seguridad y la autoridad que representamos.</p>
+</div>
+<div class="values-list fade-up fade-delay-2">
+<div class="value-item"><h4>Honor</h4><p>Actuamos con rectitud y dignidad en todo momento.</p></div>
+<div class="value-item"><h4>Integridad</h4><p>Mantenemos coherencia entre nuestras palabras y actos.</p></div>
+<div class="value-item"><h4>Disciplina</h4><p>Cada procedimiento se ejecuta con precisión y orden.</p></div>
+<div class="value-item"><h4>Lealtad</h4><p>Somos leales a la agencia, al servidor y a la comunidad.</p></div>
+<div class="value-item"><h4>Respeto</h4><p>Valoramos a cada miembro y cada rol dentro del servidor.</p></div>
+<div class="value-item"><h4>Trabajo en equipo</h4><p>Las mejores operaciones se logran en unidad y colaboración.</p></div>
+<div class="value-item"><h4>Profesionalismo</h4><p>Mantenemos un estándar superior en cada operación.</p></div>
+<div class="value-item"><h4>Responsabilidad</h4><p>Respondemos ante nuestras acciones con compromiso y firmeza.</p></div>
+</div>
+</section>
+<section class="section" id="gobernador">
+<div class="section-title fade-up fade-delay-1">
+<h2>Mensaje del Gobernador</h2>
+<p>La disciplina y el compromiso de nuestra agencia son el pilar que asegura el respeto y la continuidad del servidor. Cada agente es un ejemplo de servicio, responsabilidad y protección.</p>
+</div>
+<div class="message-panel fade-up fade-delay-2">
+<div class="message-photo"></div>
+<div class="message-card"><h3>Gobernador Dani Sánchez</h3><p class="message-signature">— Dani Sánchez</p></div>
+</div>
+</section>
+<section class="section" id="departamentos">
+<div class="section-title fade-up fade-delay-1">
+<h2>Departamentos</h2>
+<p>Nuestra estructura se compone de unidades especializadas que cubren todo el espectro de seguridad y operaciones.</p>
+</div>
+<div class="grid fade-up fade-delay-2">
+<div class="card"><h3>Protección Presidencial</h3><p>Protección directa de figuras de máxima relevancia y seguridad ejecutiva.</p></div>
+<div class="card"><h3>Inteligencia</h3><p>Recopilación, análisis y seguimiento de amenazas estratégicas.</p></div>
+<div class="card"><h3>Tactical Response Team</h3><p>Respuesta inmediata en situaciones de alta tensión y riesgo.</p></div>
+<div class="card"><h3>Academia</h3><p>Formación rigurosa y constante de nuevos agentes de élite.</p></div>
+<div class="card"><h3>Investigación</h3><p>Estudios en profundidad para apoyar operaciones con datos confiables.</p></div>
+<div class="card"><h3>Operaciones Especiales</h3><p>Proyectos complejos y misiones de alto impacto bajo estándares máximos.</p></div>
+</div>
+</section>
+<section class="section" id="cadena-mando">
+<div class="section-title fade-up fade-delay-1">
+<h2>Cadena de Mando</h2>
+<p>Jerarquía organizada que garantiza orden, liderazgo y comunicación precisa.</p>
+</div>
+<div class="chain-list fade-up fade-delay-2">
+<h3>Estructura Jerárquica</h3>
+<ul>
+<li>Director</li>
+<li>Subdirector</li>
+<li>Assistant Director</li>
+<li>Supervisores</li>
+<li>Special Agents</li>
+<li>Agentes</li>
+<li>Cadetes</li>
+</ul>
+</div>
+</section>
+<section class="section" id="recluta">
+<div class="section-title fade-up fade-delay-1">
+<h2>Reclutamiento</h2>
+<p>Prepárate para una carrera en seguridad con valores firmes, actitud profesional y servicio constante.</p>
+</div>
+<div class="grid fade-up fade-delay-2">
+<div class="card"><h3>Requisitos</h3><ul><li>Ser activo.</li><li>Tener buena actitud.</li><li>Respetar el rol.</li><li>Aprobar la academia.</li><li>Seguir la cadena de mando.</li></ul></div>
+<div class="card"><h3>Compromiso</h3><p>Se busca gente responsable, leal y preparada para cumplir con los más altos estándares de conducta en la agencia.</p></div>
+</div>
+<div class="hero-actions fade-up fade-delay-3" style="margin-top: 24px; justify-content: flex-start;">
+<a class="btn" href="https://discord.gg/f44P226sm" target="_blank">Discord Oficial</a>
+<a class="btn" href="https://forms.gle/R5c2NH31YY9KDxdx6" target="_blank" style="background: rgba(212,175,55,0.12); color: var(--text); border: 1px solid rgba(212,175,55,0.45);">Postulaciones</a>
+</div>
+</section>
+<section class="section" id="noticias">
+<div class="section-title fade-up fade-delay-1">
+<h2>Noticias y Comunicados</h2>
+<p>Información oficial sobre entrenamientos, ascensos, eventos y comunicados institucionales.</p>
+</div>
+<div class="news-grid fade-up fade-delay-2">
+<div class="news-card"><span>Entrenamiento</span><h4>Cursos avanzados en protocolo</h4><p>Se inician nuevas sesiones de capacitación orientadas a manejo de crisis y tácticas de protección.</p></div>
+<div class="news-card"><span>Ascensos</span><h4>Reconocimiento a supervisores</h4><p>Felicitamos a los agentes promovidos por su desempeño destacado y liderazgo ejemplar.</p></div>
+<div class="news-card"><span>Eventos</span><h4>Simulacro de seguridad presidencial</h4><p>Próximo ejercicio conjunto para reforzar la coordinación entre unidades y mejorar tiempos de respuesta.</p></div>
+</div>
+</section>
+<section class="section" id="estadisticas">
+<div class="section-title fade-up fade-delay-1">
+<h2>Estadísticas</h2>
+<p>Indicadores que reflejan la fuerza operativa de nuestra agencia y su trayectoria institucional.</p>
+</div>
+<div class="stats-grid fade-up fade-delay-2">
+<div class="stat-card"><h3 class="counter" data-key="agents" data-target="0">0</h3><p>Agentes activos</p></div>
+<div class="stat-card"><h3 class="counter" data-key="operations" data-target="0">0</h3><p>Operaciones realizadas</p></div>
+<div class="stat-card"><h3 class="counter" data-key="recruits" data-target="0">0</h3><p>Reclutas graduados</p></div>
+<div class="stat-card"><h3 class="counter" data-key="years" data-target="0">0</h3><p>Años de servicio</p></div>
+</div>
+</section>
+<section class="section" id="contacto">
+<div class="section-title fade-up fade-delay-1">
+<h2>Contacto</h2>
+<p>Comunícate con nuestra dirección oficial para consultas, reclutamiento y soporte institucional.</p>
+</div>
+<div class="contact-panel fade-up fade-delay-2">
+<div><h3>Discord Oficial</h3><p>Únete al servidor para recibir información inmediata y atención en tiempo real.</p><a class="btn" href="https://discord.gg/f44P226sm" target="_blank">Abrir Discord</a></div>
+<div><h3>Canales de contacto</h3><div class="contact-links"><a href="mailto:contacto@secretserviceus.gg">contacto@secretserviceus.gg</a><a href="#">Twitter / X</a><a href="#">LinkedIn</a></div></div>
+</div>
+</section>
+<footer class="footer">
+<p>© 2026 Secret Service U.S. | NewGamers 1. Todos los derechos reservados.</p>
+</footer>
+<script>
+function animateCounterElem(counter) {
+	const target = Number(counter.getAttribute('data-target')) || 0;
+	const start = Number(counter.innerText) || 0;
+	const duration = 1400;
+	const stepTime = 18;
+	const steps = Math.max(1, Math.floor(duration / stepTime));
+	const increment = (target - start) / steps;
+	let current = start;
+	const timer = setInterval(() => {
+		current += increment;
+		if ((increment > 0 && current >= target) || (increment < 0 && current <= target)) {
+			counter.innerText = target;
+			clearInterval(timer);
+		} else {
+			counter.innerText = Math.floor(current);
+		}
+	}, stepTime);
+}
+
+function animateCounters() {
+	document.querySelectorAll('.counter').forEach(c => animateCounterElem(c));
+}
+
+/**
+ * Actualiza las estadísticas dinámicamente.
+ * Uso: window.setStats({ agents: 120, operations: 400, recruits: 50, years: 10 })
+ */
+window.setStats = function(data) {
+	if (!data || typeof data !== 'object') return;
+	Object.keys(data).forEach(key => {
+		const el = document.querySelector(`.counter[data-key="${key}"]`);
+		if (el) el.setAttribute('data-target', Number(data[key] || 0));
+	});
+	animateCounters();
+};
+
+// Activar animación cuando la sección de estadísticas sea visible
+const statsSection = document.querySelector('#estadisticas');
+if (statsSection) {
+	const obs = new IntersectionObserver((entries, o) => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				animateCounters();
+				o.disconnect();
+			}
+		});
+	}, { threshold: 0.35 });
+	obs.observe(statsSection);
+}
+
+// Por defecto, los contadores inician en 0. Ejemplo de uso (puedes llamar esto desde la consola):
+// window.setStats({ agents: 0, operations: 0, recruits: 0, years: 0 });
+</script>
+
+<!-- Background audio element (looping). Replace the `src` with your preferred track URL. -->
+<audio id="bg-music" loop crossorigin="anonymous" preload="none">
+	<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+	Tu navegador no soporta audio embebido.
+</audio>
+
+<script>
+(() => {
+	const audio = document.getElementById('bg-music');
+	const btn = document.getElementById('bg-music-toggle');
+	if (!audio || !btn) return;
+
+	const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
+	const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6zm8-14v14h4V5z"></path></svg>';
+
+	function updateButton(){
+		btn.innerHTML = audio.paused ? ICON_PLAY : ICON_PAUSE;
+	}
+
+	// Restore preference
+	try{
+		const pref = localStorage.getItem('ssus_bg_music');
+		if(pref === 'playing'){
+			audio.play().catch(()=>{});
+		}
+	}catch(e){}
+
+	// Sync UI
+	audio.addEventListener('play', ()=>{ updateButton(); try{ localStorage.setItem('ssus_bg_music','playing'); }catch(e){} });
+	audio.addEventListener('pause', ()=>{ updateButton(); try{ localStorage.setItem('ssus_bg_music','paused'); }catch(e){} });
+
+	btn.addEventListener('click', () => {
+		if (audio.paused) {
+			audio.play().catch(()=>{
+				// user gesture required — ignore
+			});
+		} else {
+			audio.pause();
+		}
+	});
+
+	// Initialize button icon
+	updateButton();
+})();
+</script>
+</body>
+</html>
