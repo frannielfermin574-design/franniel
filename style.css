@@ -1,24 +1,25 @@
-/*==========================
-        LOGO
-===========================*/
+/*========== LOGO ==========*/
 
 .logo{
     display: flex;
     align-items: center;
+    gap: 15px;
 }
 
 .logo img{
-    width: 70px;
-    height: 70px;
+    width: 75px;
+    height: 75px;
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid #D4AF37;
     background: #fff;
-    box-shadow: 0 0 15px rgba(212,175,55,.6);
-    transition: .3s ease;
+    padding: 3px;
+    cursor: pointer;
+    transition: all .3s ease;
+    box-shadow: 0 0 20px rgba(212,175,55,.5);
 }
 
 .logo img:hover{
-    transform: scale(1.08) rotate(5deg);
-    box-shadow: 0 0 25px rgba(212,175,55,.9);
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(212,175,55,.9);
 }
